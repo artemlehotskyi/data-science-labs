@@ -31,3 +31,32 @@ print(poisson.sf(k_min - 1, lam))
 
 x_1 = np.random.poisson(lam, 1_000_000)
 print(len(x_1[x_1>=k_min]) / len(x_1))
+
+# Normal
+from scipy.stats import norm
+
+mu: float = 4.5
+sigma: float = 1
+a: float = 2
+b: float = 7
+
+
+def phi(z: float) -> float:
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+z_a = (a - mu) / sigma
+z_b = (b - mu) / sigma
+
+normal_formula = phi(z_b) - phi(z_a)
+print(normal_formula)
+
+normal_symmetric = 2 * phi(z_b) - 1
+print(normal_symmetric)
+
+normal_scipy = norm.cdf(b, mu, sigma) - norm.cdf(a, mu, sigma)
+print(normal_scipy)
+
+x = np.random.normal(mu, sigma, 1_000_000)
+normal_mc = ((x > a) & (x < b)).mean()
+print(normal_mc)
