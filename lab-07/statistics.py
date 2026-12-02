@@ -1,5 +1,5 @@
 import numpy as np
-from scipy.stats import binom, poisson
+from scipy.stats import binom, poisson, norm, uniform
 import math
 np.random.seed(69)
 #Binomial
@@ -33,7 +33,6 @@ x_1 = np.random.poisson(lam, 1_000_000)
 print(len(x_1[x_1>=k_min]) / len(x_1))
 
 # Normal
-from scipy.stats import norm
 
 mu: float = 4.5
 sigma: float = 1
@@ -60,3 +59,20 @@ print(normal_scipy)
 x = np.random.normal(mu, sigma, 1_000_000)
 normal_mc = ((x > a) & (x < b)).mean()
 print(normal_mc)
+
+# Uniform
+
+low: float = 20
+high: float = 60
+a: float = 33
+b: float = 48
+
+uniform_formula = (b - a) / (high - low)
+print(uniform_formula)
+
+uniform_scipy = uniform.cdf(b, loc=low, scale=high - low) - uniform.cdf(a, loc=low, scale=high - low)
+print(uniform_scipy)
+
+x = np.random.uniform(low, high, 1_000_000)
+uniform_mc = ((x > a) & (x < b)).mean()
+print(uniform_mc)
